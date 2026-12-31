@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "微信读书 AI 大纲导出",
+  "version": "1.0.0",
+  "description": "在微信读书网页版阅读页手动导出官方 AI 大纲为纯标题层级 Markdown（书名-AI大纲.md）。零额外权限、零第三方联网。",
+  "permissions": [],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://weread.qq.com/web/reader/*"
+      ],
+      "js": [
+        "intercept.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://weread.qq.com/web/reader/*"
+      ],
+      "js": [
+        "outline-core.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
